@@ -113,10 +113,70 @@ First check, you want to check your country can be visualised at the world level
 
 ![](https://i.imgur.com/4v8ZAM2.png)
 
+You will find a list of ISO3 and ISO2 codes. Make sure both your ISO3 and ISO2 codes for your country are in this list, otherwise the admin0 level of your country cannot be visualised.
 
+### Step 4.2: Directing HXLDash to your folder
 
+Below the list of ISO3 and ISO2 codes for the world.json file, you will find a list of individual countries.
 
+![](https://i.imgur.com/ysGFDyl.png)
 
+Add a new line for your country in the same format. As an example of Canada again:
+
+`{'iso3':'CAN', 'iso2':'CN', 'use':'CN', 'url':'/static/geoms/topojson/{{country}}/{{level}}/geom.json','adjustment':0,'code_att':'admin{{level}}Pcode','name_att':'admin{{level}}Name','levels':[1,2,3]},`
+
+Make sure to change:
+
+* The ISO3 code
+* The ISO2 code
+* The ‘use’ code
+* The number of admin levels at the end. If you only have admin 1 and admin 2 make sure it reads [1,2] for instance, instead of [1,2,3].
+
+And that’s it! Next, it’s time to test whether it worked or not.
+
+## # Step 5: Test your implementation
+
+Now that you’ve directed HXLDash to find your spatial data
+
+### Step 5.1: Run a local version of HXL 
+
+You can find instructions on how to do this in the readme file. This requires some basic knowledge of Python and using your terminal, however, the needed commands can be found in the Readme file.
+
+### Step 5.2: Create dummy data
+
+Create dummy data that you know will visualise. I normally use Google Drive since you are able to share a Google Spreadsheet to HXLDash for easy testing. 
+
+Here is an example of a dataset meant to test both admin 1 and admin 2 of Brazil:
+
+![](https://i.imgur.com/DrXR7gI.png)
+
+This dummy data consists of admin 1 and admin 2 levels with a random number of “hospitals” in each region. The 2nd row contains the **required ** HXL Tags for HXLDash. Make sure you have #adm1+code and #adm2+code, etc.. for the columns with p-codes. 
+
+When you have your data click share and copy the link. Make sure the link is public!
+
+### Step 5.3: Test in HXLDash
+
+After uploading your data, HXLDash should immediately tell you if it worked:
+
+![](https://i.imgur.com/ClpaF8h.png)
+
+If you do not see “# map(s) generation” then either it is not recognizing your spatial data, or it is not connecting your test data to the spatial data in HXLDash. 
+
+If you are getting errors, double check:
+
+* The test dataset contains the correct HXLTags
+* The hxlBitesMap.js file is directed to your spatial data.
+* The objects in your geom.json files are called “geom” and not “geometries.”
+
+If it does work correct, you should be able to create a dashboard with your new country!
+
+![](https://i.imgur.com/atEmcF2.png)
+
+## Step 6: Update GitHub Repository
+
+Make sure to document proof of your new country capacity working as a dashboard by taking screenshots. 
+
+Afterwards, you can initiate a pull request where the change can be reviewed. If everything works then it will be updated on the server for everyone to use.
 
 
 
